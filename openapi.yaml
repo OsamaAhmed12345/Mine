@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: Logical Ad Discovery Paywall
+  version: 1.0.0
+servers:
+  - url: https://YOUR-APP-URL.onrender.com
+paths:
+  /api/check-access:
+    post:
+      operationId: checkSubscriberAccess
+      summary: Check whether a user has an active Logical Ad Discovery subscription.
+      security:
+        - PaywallSecret: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: The email address the user used when subscribing with PayPal.
+              required:
+                - email
+      responses:
+        "200":
+          description: Access result.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  allowed:
+                    type: boolean
+                  status:
+                    type: string
+                  email:
+                    type: string
+                  reason:
+                    type: string
+                  subscribe_url:
+                    type:
+                      - string
+                      - "null"
+components:
+  securitySchemes:
+    PaywallSecret:
+      type: apiKey
+      in: header
+      name: x-paywall-secret
